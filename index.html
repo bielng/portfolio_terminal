@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taban Ngunar - Advanced Terminal Portfolio</title>
+
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/splitting@1.0.6/dist/splitting.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --neon-cyan: #00ffff;
+        --neon-pink: #ff00ff;
+        --neon-green: #39ff14;
+        --neon-orange: #ff8c00;
+        --dark-bg: #0a0a0a;
+        --darker-bg: #050505;
+        --glass-bg: rgba(10, 10, 10, 0.8);
+        --border-color: rgba(0, 255, 255, 0.3);
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --text-muted: #707070;
+        --accent-cyan: #00ffff;
+        --accent-pink: #ff00ff;
+        --accent-green: #39ff14;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--dark-bg);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .terminal-font {
+        font-family: "JetBrains Mono", "Courier New", monospace;
+      }
+
+      .display-font {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* Background Effects */
+      .cyber-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            rgba(0, 255, 255, 0.1) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -2;
+        animation: gridPulse 4s ease-in-out infinite;
+      }
+
+      @keyframes gridPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      .particle-field {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .data-particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--neon-cyan);
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      /* Header */
+      .cyber-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 80px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-color);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        animation: logoGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes logoGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(255, 0, 255, 0.5);
+        }
+      }
+
+      .nav-cyber {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        padding: 0.75rem 1.5rem;
+        border: 1px solid var(--border-color);
+        background: transparent;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-link::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .nav-link:hover::before {
+        left: 100%;
+      }
+
+      .nav-link:hover {
+        color: var(--neon-cyan);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      }
+
+      .nav-link.active {
+        color: var(--neon-green);
+        border-color: var(--neon-green);
+        box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+      }
+
+      /* Main Layout */
+      .cyber-main {
+        margin-top: 80px;
+        min-height: calc(100vh - 80px);
+        display: grid;
+        grid-template-columns: 300px 1fr 250px;
+        gap: 1px;
+        background: var(--border-color);
+      }
+
+      .sidebar-left {
+        background: var(--dark-bg);
+        padding: 2rem 1rem;
+        border-right: 1px solid var(--border-color);
+      }
+
+      .main-content {
+        background: var(--dark-bg);
+        padding: 2rem;
+        position: relative;
+      }
+
+      .sidebar-right {
+        background: var(--dark-bg);
+        padding: 2rem 1rem;
+        border-left: 1px solid var(--border-color);
+      }
+
+      /* Terminal Section */
+      .cyber-terminal {
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        height: 600px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .terminal-header-bar {
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .terminal-controls {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .terminal-control {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .control-close {
+        background: #ff5f56;
+      }
+      .control-minimize {
+        background: #ffbd2e;
+      }
+      .control-maximize {
+        background: #27ca3f;
+      }
+
+      .terminal-title-bar {
+        flex: 1;
+        text-align: center;
+        color: var(--dark-bg);
+        font-weight: 600;
+      }
+
+      .terminal-body {
+        flex: 1;
+        padding: 1.5rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-y: auto;
+        background: var(--darker-bg);
+      }
+
+      .terminal-output {
+        margin-bottom: 1rem;
+      }
+
+      .prompt-line {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .prompt {
+        color: var(--neon-green);
+        font-weight: 500;
+      }
+
+      .command-input {
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: inherit;
+        outline: none;
+        flex: 1;
+      }
+
+      .terminal-cursor {
+        animation: blink 1s infinite;
+        color: var(--neon-cyan);
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* Hero Section */
+      .hero-section {
+        text-align: center;
+        padding: 4rem 0;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--neon-cyan),
+          var(--neon-pink),
+          var(--neon-green)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: textGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes textGlow {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.2);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .hero-description {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Status Panel */
+      .status-panel {
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .status-title {
+        color: var(--neon-cyan);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .status-indicator {
+        width: 8px;
+        height: 8px;
+        background: var(--neon-green);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .status-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      }
+
+      .status-item:last-child {
+        border-bottom: none;
+      }
+
+      .status-label {
+        color: var(--text-secondary);
+      }
+
+      .status-value {
+        color: var(--neon-green);
+        font-weight: 500;
+      }
+
+      /* Skills Matrix */
+      .skills-matrix {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .skill-node {
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .skill-node:hover {
+        transform: translateY(-4px);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 8px 32px rgba(0, 255, 255, 0.2);
+      }
+
+      .skill-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .skill-name {
+        font-size: 0.9rem;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      .skill-level {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+      }
+
+      /* Quick Actions */
+      .quick-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .action-button {
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .action-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 0, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .action-button:hover::before {
+        left: 100%;
+      }
+
+      .action-button:hover {
+        color: var(--neon-pink);
+        border-color: var(--neon-pink);
+        transform: translateX(4px);
+      }
+
+      /* Command Suggestions */
+      .command-suggestions {
+        position: absolute;
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.5rem 0;
+        min-width: 200px;
+        z-index: 1000;
+        display: none;
+        backdrop-filter: blur(20px);
+      }
+
+      .suggestion-item {
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        color: var(--text-secondary);
+      }
+
+      .suggestion-item:hover {
+        background: rgba(0, 255, 255, 0.1);
+        color: var(--neon-cyan);
+      }
+
+      /* Footer */
+      .cyber-footer {
+        background: var(--glass-bg);
+        border-top: 1px solid var(--border-color);
+        padding: 2rem;
+        text-align: center;
+        backdrop-filter: blur(20px);
+      }
+
+      .footer-text {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .cyber-main {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 1fr auto;
+        }
+
+        .sidebar-left,
+        .sidebar-right {
+          display: none;
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cyber-header {
+          padding: 0 1rem;
+        }
+
+        .nav-cyber {
+          gap: 1rem;
+        }
+
+        .nav-link {
+          padding: 0.5rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .hero-title {
+          font-size: 2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .main-content {
+          padding: 1rem;
+        }
+      }
+
+      /* Utility Classes */
+      .text-cyan {
+        color: var(--neon-cyan);
+      }
+      .text-pink {
+        color: var(--neon-pink);
+      }
+      .text-green {
+        color: var(--neon-green);
+      }
+      .text-orange {
+        color: var(--neon-orange);
+      }
+      .text-primary {
+        color: var(--text-primary);
+      }
+      .text-secondary {
+        color: var(--text-secondary);
+      }
+      .text-muted {
+        color: var(--text-muted);
+      }
+
+      .bg-glass {
+        background: var(--glass-bg);
+      }
+      .border-cyber {
+        border: 1px solid var(--border-color);
+      }
+
+      /* Animation Classes */
+      .fade-in {
+        animation: fadeIn 0.5s ease;
+      }
+      .slide-up {
+        animation: slideUp 0.5s ease;
+      }
+      .glow {
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Effects -->
+    <div class="cyber-grid"></div>
+    <div class="particle-field" id="particleField"></div>
+
+    <!-- Header -->
+    <header class="cyber-header">
+      <div class="logo-section">
+        <div class="logo">+</div>
+        <div class="terminal-font text-xl font-bold">
+          <span class="text-cyan">taban</span><span class="text-pink">@</span
+          ><span class="text-green">cyber</span>
+        </div>
+      </div>
+
+      <nav class="nav-cyber">
+        <a href="#home" class="nav-link active">~/home</a>
+        <a href="projects.html" class="nav-link">~/projects</a>
+        <a href="about.html" class="nav-link">~/about</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="cyber-main">
+      <!-- Left Sidebar -->
+      <aside class="sidebar-left">
+        <div class="status-panel">
+          <div class="status-title">
+            <div class="status-indicator"></div>
+            System Status
+          </div>
+
+          <div class="status-item">
+            <span class="status-label">CPU Usage</span>
+            <span class="status-value">23%</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Memory</span>
+            <span class="status-value">4.2/16GB</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Network</span>
+            <span class="status-value">Active</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Projects</span>
+            <span class="status-value">5 Running</span>
+          </div>
+        </div>
+
+        <div class="skills-matrix">
+          <div class="skill-node" data-skill="python">
+            <div class="skill-icon">Py</div>
+            <div class="skill-name">Python</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-node" data-skill="sql">
+            <div class="skill-icon">SQL</div>
+            <div class="skill-name">SQL</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-node" data-skill="ml">
+            <div class="skill-icon">ML</div>
+            <div class="skill-name">ML</div>
+            <div class="skill-level">Intermediate</div>
+          </div>
+          <div class="skill-node" data-skill="aws">
+            <div class="skill-icon">AWS</div>
+            <div class="skill-name">AWS</div>
+            <div class="skill-level">Intermediate</div>
+          </div>
+          <div class="skill-node" data-skill="powerbi">
+            <div class="skill-icon">BI</div>
+            <div class="skill-name">Power BI</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-node" data-skill="git">
+            <div class="skill-icon">Git</div>
+            <div class="skill-name">Git</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <section class="main-content">
+        <!-- Hero Section -->
+        <div class="hero-section">
+          <h1 class="hero-title terminal-font">
+            <span id="typed-text"></span>
+          </h1>
+          <p class="hero-subtitle">
+            Data Scientist & Cloud Engineer | Refugee Tech Advocate
+          </p>
+          <p class="hero-description">
+            Transforming lives through data science and digital empowerment.
+            Making data work for humanity with Python, AWS, Power BI &
+            open-source tools.
+          </p>
+        </div>
+
+        <!-- Terminal Interface -->
+        <div class="cyber-terminal glow">
+          <div class="terminal-header-bar">
+            <div class="terminal-controls">
+              <div class="terminal-control control-close"></div>
+              <div class="terminal-control control-minimize"></div>
+              <div class="terminal-control control-maximize"></div>
+            </div>
+            <div class="terminal-title-bar terminal-font">
+              taban@portfolio: Terminal Interface
+            </div>
+          </div>
+
+          <div class="terminal-body" id="terminalBody">
+            <div class="terminal-output" id="terminalOutput">
+              <div class="text-cyan">
+                ████████╗ █████╗ ██████╗ ██╗ ██╗██╗███╗ ██╗ ██████╗
+                ╚══██╔══╝██╔══██╗██╔══██╗██║ ██╔╝██║████╗ ██║██╔════╝ ██║
+                ███████║██████╔╝█████╔╝ ██║██╔██╗ ██║██║ ███╗ ██║
+                ██╔══██║██╔══██╗██╔═██╗ ██║██║╚██╗██║██║ ██║ ██║ ██║ ██║██║
+                ██║██║ ██╗██║██║ ╚████║╚██████╔╝ ╚═╝ ╚═╝ ╚═╝╚═╝ ╚═╝╚═╝ ╚═╝╚═╝╚═╝
+                ╚═══╝ ╚═════╝
+              </div>
+
+              <div class="text-green mt-4">
+                Welcome to Taban Ngunar's Advanced Terminal Portfolio!
+              </div>
+              <div class="text-secondary mt-2">
+                Aspiring Data Scientist & Cloud Engineer | Refugee Tech Advocate
+              </div>
+              <div class="text-muted mt-3">
+                Type 'help' to see available commands or click navigation tabs
+                above.
+              </div>
+
+              <div class="mt-4">
+                <div class="text-orange">
+                  Currently working on: Data Analytics Projects
+                </div>
+                <div class="text-cyan">
+                  Learning: Generative AI, AWS, & Data Science with Python
+                </div>
+                <div class="text-pink">
+                  Open to: Data-driven Solutions & AI Projects
+                </div>
+              </div>
+            </div>
+
+            <div class="prompt-line">
+              <span class="prompt">taban@portfolio:~$</span>
+              <input
+                type="text"
+                class="command-input"
+                id="commandInput"
+                placeholder="Enter command..."
+                autocomplete="off"
+              />
+              <span class="terminal-cursor">█</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar-right">
+        <div class="quick-actions">
+          <a href="projects.html" class="action-button"> View Projects </a>
+          <a href="about.html" class="action-button"> About Me </a>
+          <a href="#contact" class="action-button"> Contact </a>
+          <a
+            href="https://github.com/bielng"
+            target="_blank"
+            class="action-button"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/taban-ngunar-x217/"
+            target="_blank"
+            class="action-button"
+          >
+            LinkedIn
+          </a>
+        </div>
+
+        <div class="status-panel mt-6">
+          <div class="status-title">
+            <div class="status-indicator"></div>
+            Quick Stats
+          </div>
+
+          <div class="status-item">
+            <span class="status-label">Projects</span>
+            <span class="status-value">5</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Certifications</span>
+            <span class="status-value">8</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Students Trained</span>
+            <span class="status-value">33+</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Experience</span>
+            <span class="status-value">2+ Years</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Command Suggestions -->
+    <div class="command-suggestions" id="commandSuggestions"></div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+      <p class="footer-text terminal-font">
+        2025 Taban Ngunar | Data Scientist & Cloud Engineer | Empowering
+        Communities Through Technology
+      </p>
+    </footer>
+
+    <script>
+      // Advanced Terminal Portfolio JavaScript
+      class CyberTerminal {
+        constructor() {
+          this.commandHistory = [];
+          this.historyIndex = -1;
+          this.currentPath = "~";
+          this.isProcessing = false;
+          this.particles = [];
+
+          this.init();
+        }
+
+        init() {
+          this.setupEventListeners();
+          this.initTypedText();
+          this.createParticleField();
+          this.focusInput();
+        }
+
+        setupEventListeners() {
+          const commandInput = document.getElementById("commandInput");
+          const terminalBody = document.getElementById("terminalBody");
+
+          commandInput.addEventListener("keydown", (e) =>
+            this.handleKeyDown(e)
+          );
+          commandInput.addEventListener("input", (e) => this.handleInput(e));
+
+          terminalBody.addEventListener("click", () => this.focusInput());
+
+          // Skill node interactions
+          document.querySelectorAll(".skill-node").forEach((node) => {
+            node.addEventListener("click", (e) => this.showSkillDetails(e));
+          });
+        }
+
+        initTypedText() {
+          new Typed("#typed-text", {
+            strings: [
+              "Data Scientist & Cloud Engineer",
+              "Refugee Tech Advocate",
+              "AI & Data Engineering Student",
+              "Community Empowerment Through Technology",
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true,
+            showCursor: true,
+            cursorChar: "|",
+          });
+        }
+
+        createParticleField() {
+          const particleField = document.getElementById("particleField");
+          const particleCount = 50;
+
+          for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("div");
+            particle.className = "data-particle";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 6 + "s";
+            particle.style.animationDuration = Math.random() * 4 + 4 + "s";
+            particleField.appendChild(particle);
+          }
+        }
+
+        handleKeyDown(e) {
+          const commandInput = document.getElementById("commandInput");
+
+          switch (e.key) {
+            case "Enter":
+              e.preventDefault();
+              this.executeCommand(commandInput.value.trim());
+              commandInput.value = "";
+              this.hideSuggestions();
+              break;
+
+            case "ArrowUp":
+              e.preventDefault();
+              this.navigateHistory(-1);
+              break;
+
+            case "ArrowDown":
+              e.preventDefault();
+              this.navigateHistory(1);
+              break;
+
+            case "Tab":
+              e.preventDefault();
+              this.handleTabCompletion();
+              break;
+
+            case "Escape":
+              this.hideSuggestions();
+              break;
+          }
+        }
+
+        handleInput(e) {
+          const input = e.target.value;
+          if (input.length > 0) {
+            this.showSuggestions(input);
+          } else {
+            this.hideSuggestions();
+          }
+        }
+
+        executeCommand(command) {
+          if (!command || this.isProcessing) return;
+
+          this.isProcessing = true;
+
+          // Add to history
+          if (command.trim() !== "") {
+            this.commandHistory.push(command);
+            this.historyIndex = this.commandHistory.length;
+          }
+
+          // Display command
+          this.displayCommand(command);
+
+          // Process command with delay for realism
+          setTimeout(() => {
+            this.processCommand(command);
+            this.isProcessing = false;
+            this.focusInput();
+          }, 100);
+        }
+
+        displayCommand(command) {
+          const output = document.getElementById("terminalOutput");
+          const commandLine = document.createElement("div");
+          commandLine.innerHTML = `<span class="prompt">taban@portfolio:${
+            this.currentPath
+          }$</span> ${this.escapeHtml(command)}`;
+          output.appendChild(commandLine);
+          this.scrollToBottom();
+        }
+
+        processCommand(command) {
+          const cmd = command.toLowerCase().trim();
+          const args = command.split(" ").slice(1);
+
+          switch (cmd) {
+            case "help":
+            case "h":
+              this.showHelp();
+              break;
+
+            case "about":
+            case "a":
+              this.showAbout();
+              break;
+
+            case "projects":
+            case "p":
+              this.showProjects();
+              break;
+
+            case "skills":
+            case "s":
+              this.showSkills();
+              break;
+
+            case "experience":
+            case "e":
+              this.showExperience();
+              break;
+
+            case "contact":
+            case "c":
+              this.showContact();
+              break;
+
+            case "clear":
+            case "cls":
+              this.clearScreen();
+              break;
+
+            case "ls":
+              this.listDirectory();
+              break;
+
+            case "pwd":
+              this.showCurrentPath();
+              break;
+
+            case "whoami":
+              this.showWhoAmI();
+              break;
+
+            case "date":
+              this.showDate();
+              break;
+
+            case "echo":
+              this.echoCommand(args.join(" "));
+              break;
+
+            case "cowsay":
+              this.showCowSay(args.join(" "));
+              break;
+
+            case "neofetch":
+              this.showNeofetch();
+              break;
+
+            case "matrix":
+              this.showMatrix();
+              break;
+
+            case "hack":
+              this.showHack();
+              break;
+
+            default:
+              this.showError(`Command not found: ${command}`);
+              this.showHint();
+          }
+
+          this.scrollToBottom();
+        }
+
+        showHelp() {
+          const helpText = `
+<span class="text-cyan">Available Commands:</span>
+  <span class="text-green">about, a</span>          - Learn about Taban's background and journey
+  <span class="text-green">projects, p</span>       - Explore data science projects and case studies
+  <span class="text-green">skills, s</span>         - View technical skills and expertise areas
+  <span class="text-green">experience, e</span>     - Professional experience and achievements
+  <span class="text-green">contact, c</span>        - Get in touch and social media links
+  <span class="text-green">clear, cls</span>        - Clear the terminal screen
+  <span class="text-green">ls</span>                - List directory contents
+  <span class="text-green">pwd</span>               - Show current directory path
+  <span class="text-green">whoami</span>            - Display current user information
+  <span class="text-green">date</span>              - Show current date and time
+  <span class="text-green">echo [text]</span>       - Display text
+  <span class="text-green">cowsay [message]</span>  - Talking cow ASCII art
+  <span class="text-green">neofetch</span>          - System information display
+  <span class="text-green">matrix</span>            - Matrix rain effect
+  <span class="text-green">hack</span>              - Simulate hacking sequence
+  <span class="text-green">help, h</span>           - Show this help message
+
+<span class="text-pink">Navigation:</span>
+  Use arrow keys to navigate command history
+  Tab key for command suggestions
+  Ctrl+L to clear screen
+
+<span class="text-orange">External Links:</span>
+  Visit /projects for detailed project showcase
+  Visit /about for testimonials and timeline
+                `;
+          this.displayOutput(helpText);
+        }
+
+        showAbout() {
+          const aboutText = `
+<span class="text-cyan">About Taban Ngunar</span>
+
+<span class="text-green">Aspiring Data Scientist & Cloud Engineer</span>
+<span class="text-pink">Data Enthusiast | Refugee Tech Advocate</span>
+<span class="text-orange">AI & Data Engineering Student at ITESO Universidad Jesuita de Guadalajara</span>
+
+<span class="text-cyan">Mission:</span>
+Making data work for humanity through Python, AWS, Power BI & open-source tools.
+Empowering marginalized communities through digital skills, freelancing, and innovation.
+
+<span class="text-green">Current Focus:</span>
+• Data Analytics Projects & Real-time Dashboards
+• Generative AI, AWS Cloud & Advanced ML
+• Collaborative AI Projects & Community Impact
+• AWS Analytics, Python Development & Business Intelligence
+
+<span class="text-pink">Community Impact:</span>
+Digital Skills Trainer at Konexio, empowering refugee communities with technology skills.
+Advocate at Skills Without Borders, bridging the digital divide for marginalized groups.
+                `;
+          this.displayOutput(aboutText);
+        }
+
+        showProjects() {
+          const projectsText = `
+<span class="text-cyan">Featured Data Science Projects:</span>
+
+<span class="text-green">1. Motor Vehicle Thefts Analysis (New Zealand)</span>
+   SQL database analysis identifying theft patterns and recovery trends
+   Tools: SQL, Python, Data Visualization, Statistical Analysis
+
+<span class="text-pink">2. Linear Regression Model Assumptions Check</span>
+   Computer pricing analysis with comprehensive model validation
+   Tools: Python, Scikit-Learn, Statistical Testing, Model Validation
+
+<span class="text-orange">3. Maven Music Customer Churn Analysis</span>
+   Predictive analysis revealing user engagement insights
+   Tools: Python, Pandas, Machine Learning, Customer Analytics
+
+<span class="text-cyan">4. Movie Ratings Data Cleaning & EDA</span>
+   Comprehensive data preparation and exploratory analysis
+   Tools: Python, Data Cleaning, EDA, Visualization
+
+<span class="text-green">5. Data Cleaning & Transformation Project</span>
+   End-to-end data preparation workflow demonstration
+   Tools: Python, Pandas, NumPy, Data Processing
+
+<span class="text-pink">Key Insights:</span>
+• Discounts and Pop music drive customer churn
+• Community engagement reduces churn rates
+• Data-driven insights improve decision making
+• Technical skills empower social impact
+
+<span class="text-orange">Visit the Projects page for detailed case studies and interactive visualizations!</span>
+                `;
+          this.displayOutput(projectsText);
+        }
+
+        showSkills() {
+          const skillsText = `
+<span class="text-cyan">Technical Skills & Expertise:</span>
+
+<span class="text-green">Programming Languages:</span>
+• Python ***** (Advanced)
+• SQL ***** (Advanced)  
+• JavaScript **** (Intermediate)
+• HTML/CSS **** (Intermediate)
+
+<span class="text-pink">Data Science & Analytics:</span>
+• Pandas ***** (Advanced)
+• NumPy ***** (Advanced)
+• Scikit-Learn **** (Intermediate)
+• Matplotlib **** (Intermediate)
+• Seaborn **** (Intermediate)
+
+<span class="text-orange">Business Intelligence:</span>
+• Power BI ***** (Advanced)
+• Excel **** (Intermediate)
+• DAX **** (Intermediate)
+• M Code *** (Intermediate)
+
+<span class="text-cyan">Cloud & Database:</span>
+• AWS **** (Intermediate)
+• MySQL ***** (Advanced)
+• PostgreSQL **** (Intermediate)
+
+<span class="text-green">Currently Learning:</span>
+• Generative AI & Large Language Models
+• Advanced AWS Cloud Architecture
+• Real-time Analytics & Dashboards
+• Deep Learning & Neural Networks
+                `;
+          this.displayOutput(skillsText);
+        }
+
+        showExperience() {
+          const experienceText = `
+<span class="text-cyan">Professional Experience:</span>
+
+<span class="text-green">Konexio (Digital Skills Trainer)</span>
+<span class="text-muted">December 2022 - January 2024 | Kakuma, Kenya</span>
+
+<span class="text-pink">Achievements:</span>
+• Led digital literacy training for 33+ refugee students
+• Designed curriculum on data analysis, transcription, web content
+• Facilitated job platform engagement (Upwork, Fiverr, Appen)
+• Provided one-on-one mentorship and portfolio development
+• Contributed to program curriculum with real-world projects
+• Guided students in securing freelance opportunities
+
+<span class="text-orange">Impact:</span>
+• Equipped students with remote work skills
+• Improved employability through practical training
+• Guided students in securing freelance opportunities
+• Strengthened community through digital empowerment
+
+<span class="text-cyan">Education:</span>
+<span class="text-green">ITESO Universidad Jesuita de Guadalajara</span>
+• B.S. in Data Science and Engineering (Expected May 2028)
+• Concentrations: Data Science, Analytics & ML
+• Coursework: Programming, ML, AI, Statistics, Data Visualization
+
+<span class="text-pink">Certifications:</span>
+• Data Science in Python: Regression (Maven Analytics)
+• Data Visualization with Matplotlib & Seaborn
+• Data Analysis with Python & Pandas
+• MySQL Data Analysis
+• Multiple Excel & Dashboard Certifications
+                `;
+          this.displayOutput(experienceText);
+        }
+
+        showContact() {
+          const contactText = `
+<span class="text-cyan">Let's Connect and Collaborate!</span>
+
+<span class="text-green">Open To:</span>
+• Data-driven Solutions & AI Projects
+• Collaborative Research & Analysis
+• Community Impact Initiatives
+• Mentorship & Knowledge Sharing
+
+<span class="text-pink">Email:</span> ngunartaban@gmail.com
+<span class="text-orange">Phone:</span> +52 (449) 400 2440
+<span class="text-cyan">Location:</span> Guadalajara, México
+
+<span class="text-green">Professional Profiles:</span>
+• LinkedIn: linkedin.com/in/taban-ngunar-x217/
+• GitHub: github.com/bielng
+• Hugging Face: huggingface.co/Tajnaam
+• Kaggle: kaggle.com/tabanngunar
+• Twitter: x.com/ngunar_taban
+
+<span class="text-pink">Let's work together to make data work for humanity!</span>
+Whether you're interested in collaboration, have a project idea,
+or want to discuss the intersection of technology and social impact,
+I'd love to hear from you.
+
+<span class="text-orange">"The best way to predict the future is to create it through data-driven insights."</span>
+                `;
+          this.displayOutput(contactText);
+        }
+
+        listDirectory() {
+          const lsOutput = `
+<span class="text-cyan">Directory listing for ${this.currentPath}:</span>
+
+<span class="text-orange">projects/</span>
+<span class="text-orange">experience/</span>
+<span class="text-orange">skills/</span>
+<span class="text-orange">contact/</span>
+<span class="text-green">README.md</span>
+<span class="text-pink">about.txt</span>
+<span class="text-cyan">config.sh</span>
+
+<span class="text-muted">Use 'cd [directory]' to navigate (feature coming soon!)</span>
+                `;
+          this.displayOutput(lsOutput);
+        }
+
+        showCurrentPath() {
+          this.displayOutput(
+            `/home/taban${this.currentPath === "~" ? "" : this.currentPath}`,
+            "text-cyan"
+          );
+        }
+
+        showWhoAmI() {
+          this.displayOutput("taban", "text-green");
+        }
+
+        showDate() {
+          const now = new Date();
+          this.displayOutput(now.toString(), "text-cyan");
+        }
+
+        echoCommand(text) {
+          this.displayOutput(text || " ", "text-primary");
+        }
+
+        showCowSay(message) {
+          const cow = `
+        ${message || "Hello from the terminal!"}
+        ---------------------------------
+                \\   ^__^
+                 \\  (oo)\\_______
+                    (__)​\\       )\/\\
+                        ||----w |
+                        ||     ||
+                `;
+          this.displayOutput(cow, "text-green");
+        }
+
+        showNeofetch() {
+          const neofetch = `
+<span class="text-cyan">            taban@portfolio</span>
+<span class="text-green">           --------------</span>
+<span class="text-pink">OS:</span> Ubuntu 22.04 LTS x86_64
+<span class="text-orange">Host:</span> DataScience Workstation
+<span class="text-cyan">Kernel:</span> 5.15.0-1051-azure
+<span class="text-green">Uptime:</span> 2 days, 4 hours, 23 mins
+<span class="text-pink">Packages:</span> 1337 (dpkg), 42 (snap)
+<span class="text-orange">Shell:</span> bash 5.1.16
+<span class="text-cyan">Resolution:</span> 1920x1080
+<span class="text-green">DE:</span> GNOME 42.9
+<span class="text-pink">WM:</span> Mutter
+<span class="text-orange">Terminal:</span> cyber-terminal
+<span class="text-cyan">CPU:</span> Intel i7-12700K (20) @ 4.900GHz
+<span class="text-green">GPU:</span> NVIDIA RTX 4070 Ti
+<span class="text-pink">Memory:</span> 4200MiB / 16000MiB
+<span class="text-orange">Disk (/):</span> 42G / 256G (16%)
+
+<span class="text-cyan">Colors:</span> <span style="color: #00ffff">■</span> <span style="color: #ff00ff">■</span> <span style="color: #39ff14">■</span> <span style="color: #ff8c00">■</span>
+                `;
+          this.displayOutput(neofetch);
+        }
+
+        showMatrix() {
+          this.displayOutput(
+            '<span class="text-green">Matrix mode activated... Coming soon!</span>'
+          );
+        }
+
+        showHack() {
+          this.displayOutput(
+            '<span class="text-cyan">Initializing hacking sequence...</span>'
+          );
+          setTimeout(() => {
+            this.displayOutput(
+              '<span class="text-green">Accessing mainframe...</span>'
+            );
+          }, 500);
+          setTimeout(() => {
+            this.displayOutput(
+              '<span class="text-pink">Bypassing firewall...</span>'
+            );
+          }, 1000);
+          setTimeout(() => {
+            this.displayOutput(
+              '<span class="text-orange">Hacking complete! Just kidding - this is a demo :)</span>'
+            );
+          }, 1500);
+        }
+
+        clearScreen() {
+          const output = document.getElementById("terminalOutput");
+          output.innerHTML = `
+                    <div class="text-cyan">
+                        ████████╗ █████╗ ██████╗ ██╗  ██╗██╗███╗   ██╗ ██████╗ 
+                        ╚══██╔══╝██╔══██╗██╔══██╗██║ ██╔╝██║████╗  ██║██╔════╝ 
+                           ██║   ███████║██████╔╝█████╔╝ ██║██╔██╗ ██║██║  ███╗
+                           ██║   ██╔══██║██╔══██╗██╔═██╗ ██║██║╚██╗██║██║   ██║
+                           ██║   ██║  ██║██║  ██║██║  ██╗██║██║ ╚████║╚██████╔╝
+                           ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝ ╚═════╝ 
+                    </div>
+                    <div class="text-green mt-4">Terminal cleared. Ready for new commands.</div>
+                `;
+        }
+
+        showError(message) {
+          this.displayOutput(
+            `<span class="text-red-400">Error: ${message}</span>`
+          );
+        }
+
+        showHint() {
+          this.displayOutput(
+            "<span class=\"text-gray-400\">Type 'help' to see available commands.</span>"
+          );
+        }
+
+        displayOutput(text, className = "") {
+          const output = document.getElementById("terminalOutput");
+          const outputLine = document.createElement("div");
+          outputLine.className = `terminal-output ${className} fade-in`;
+          outputLine.innerHTML = text;
+          output.appendChild(outputLine);
+          this.scrollToBottom();
+        }
+
+        navigateHistory(direction) {
+          if (this.commandHistory.length === 0) return;
+
+          this.historyIndex += direction;
+
+          if (this.historyIndex < 0) this.historyIndex = 0;
+          if (this.historyIndex > this.commandHistory.length)
+            this.historyIndex = this.commandHistory.length;
+
+          const commandInput = document.getElementById("commandInput");
+          if (this.historyIndex < this.commandHistory.length) {
+            commandInput.value = this.commandHistory[this.historyIndex];
+          } else {
+            commandInput.value = "";
+          }
+        }
+
+        handleTabCompletion() {
+          const commandInput = document.getElementById("commandInput");
+          const input = commandInput.value.toLowerCase();
+          const commands = [
+            "help",
+            "about",
+            "projects",
+            "skills",
+            "experience",
+            "contact",
+            "clear",
+            "ls",
+            "pwd",
+            "whoami",
+            "date",
+            "echo",
+            "cowsay",
+            "neofetch",
+            "matrix",
+            "hack",
+          ];
+          const matches = commands.filter((cmd) => cmd.startsWith(input));
+
+          if (matches.length === 1) {
+            commandInput.value = matches[0];
+          } else if (matches.length > 1) {
+            this.showSuggestions(input);
+          }
+        }
+
+        showSuggestions(input) {
+          const commands = [
+            "help",
+            "about",
+            "projects",
+            "skills",
+            "experience",
+            "contact",
+            "clear",
+            "ls",
+            "pwd",
+            "whoami",
+            "date",
+            "echo",
+            "cowsay",
+            "neofetch",
+            "matrix",
+            "hack",
+          ];
+          const matches = commands.filter((cmd) => cmd.startsWith(input));
+
+          if (matches.length === 0) return;
+
+          const suggestionsDiv = document.getElementById("commandSuggestions");
+          suggestionsDiv.innerHTML = matches
+            .map(
+              (cmd) =>
+                `<div class="suggestion-item" onclick="this.parentElement.style.display='none'; document.getElementById('commandInput').value='${cmd}'; document.getElementById('commandInput').focus();">${cmd}</div>`
+            )
+            .join("");
+
+          this.positionSuggestions();
+          suggestionsDiv.style.display = "block";
+        }
+
+        hideSuggestions() {
+          document.getElementById("commandSuggestions").style.display = "none";
+        }
+
+        positionSuggestions() {
+          const commandInput = document.getElementById("commandInput");
+          const suggestionsDiv = document.getElementById("commandSuggestions");
+
+          const rect = commandInput.getBoundingClientRect();
+          suggestionsDiv.style.left = rect.left + "px";
+          suggestionsDiv.style.top = rect.bottom + 5 + "px";
+        }
+
+        showSkillDetails(e) {
+          const skill = e.currentTarget.dataset.skill;
+          const skillNames = {
+            python: "Python Programming",
+            sql: "SQL Database Management",
+            ml: "Machine Learning",
+            aws: "Amazon Web Services",
+            powerbi: "Power BI Analytics",
+            git: "Version Control",
+          };
+
+          this.displayOutput(
+            `<span class="text-cyan">Skill: ${skillNames[skill]}</span><br><span class="text-green">Click on Projects to see this skill in action!</span>`
+          );
+        }
+
+        focusInput() {
+          document.getElementById("commandInput").focus();
+        }
+
+        scrollToBottom() {
+          const terminalBody = document.getElementById("terminalBody");
+          terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        escapeHtml(text) {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        }
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        new CyberTerminal();
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+        });
+
+        // Handle clicks outside suggestions
+        document.addEventListener("click", function (e) {
+          const suggestions = document.getElementById("commandSuggestions");
+          if (
+            !suggestions.contains(e.target) &&
+            e.target.id !== "commandInput"
+          ) {
+            suggestions.style.display = "none";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

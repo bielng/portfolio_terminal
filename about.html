@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Taban Ngunar Advanced Terminal Portfolio</title>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-pink: #ff00ff;
+            --neon-green: #39ff14;
+            --neon-orange: #ff8c00;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --glass-bg: rgba(10, 10, 10, 0.8);
+            --border-color: rgba(0, 255, 255, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #707070;
+            --accent-cyan: #00ffff;
+            --accent-pink: #ff00ff;
+            --accent-green: #39ff14;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .terminal-font {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+        }
+        
+        .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Background Effects */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Header */
+        .cyber-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.5); }
+        }
+        
+        .nav-cyber {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .nav-link.active {
+            color: var(--neon-green);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background: var(--darker-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-pink), var(--neon-green));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            border: 4px solid var(--dark-bg);
+            z-index: 2;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-marker {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-marker {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .timeline-content:hover::before {
+            left: 100%;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 12px 24px rgba(0, 255, 255, 0.2);
+        }
+        
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-subtitle {
+            color: var(--neon-pink);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .timeline-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: none;
+        }
+        
+        .timeline-details.expanded {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 200px; }
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 4rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background: var(--darker-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 0 1rem;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--neon-pink);
+            box-shadow: 0 12px 24px rgba(255, 0, 255, 0.2);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark-bg);
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .author-info h4 {
+            color: var(--neon-green);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .linkedin-link {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+        }
+        
+        .linkedin-link:hover {
+            color: var(--neon-pink);
+        }
+        
+        /* Skills Section */
+        .skills-section {
+            padding: 4rem 2rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .skill-category {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+        }
+        
+        .skill-category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-name {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .skill-level {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .skill-star {
+            color: var(--neon-green);
+            font-size: 0.8rem;
+        }
+        
+        .skill-star.empty {
+            color: var(--text-muted);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-card {
+            background: var(--darker-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-green);
+            box-shadow: 0 12px 24px rgba(57, 255, 20, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+        }
+        
+        /* Footer */
+        .cyber-footer {
+            background: var(--glass-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+        
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cyber-header {
+                padding: 0 1rem;
+            }
+            
+            .nav-cyber {
+                gap: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .timeline::before {
+                left: 2rem;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 4rem !important;
+                padding-right: 1rem !important;
+            }
+            
+            .timeline-marker {
+                left: 1.5rem !important;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-cyan { color: var(--neon-cyan); }
+        .text-pink { color: var(--neon-pink); }
+        .text-green { color: var(--neon-green); }
+        .text-orange { color: var(--neon-orange); }
+        .text-primary { color: var(--text-primary); }
+        .text-secondary { color: var(--text-secondary); }
+        .text-muted { color: var(--text-muted); }
+        
+        .bg-glass { background: var(--glass-bg); }
+        .border-cyber { border: 1px solid var(--border-color); }
+        
+        /* Animation Classes */
+        .fade-in { animation: fadeIn 0.5s ease; }
+        .slide-up { animation: slideUp 0.5s ease; }
+        .glow { animation: glow 2s ease-in-out infinite; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.6); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Header -->
+    <header class="cyber-header">
+        <div class="logo-section">
+            <div class="logo">+</div>
+            <div class="terminal-font text-xl font-bold">
+                <span class="text-cyan">taban</span><span class="text-pink">@</span><span class="text-green">cyber</span>
+            </div>
+        </div>
+        
+        <nav class="nav-cyber">
+            <a href="index.html" class="nav-link">~/home</a>
+            <a href="projects.html" class="nav-link">~/projects</a>
+            <a href="#about" class="nav-link active">~/about</a>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title terminal-font">
+                About Taban
+            </h1>
+            <p class="hero-subtitle">
+                Data Scientist & Cloud Engineer | Refugee Tech Advocate
+            </p>
+            <p class="hero-description">
+                Transforming lives through data science and digital empowerment. 
+                Making data work for humanity with Python, AWS, Power BI & open-source tools.
+            </p>
+        </section>
+        
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">33+</div>
+                    <div class="stat-label">Students Trained</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Data Science Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Technical Certifications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <h2 class="section-title terminal-font">Professional Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content" data-event="konexio">
+                        <h3 class="timeline-title">Digital Skills Trainer</h3>
+                        <p class="timeline-subtitle">Konexio • Kakuma, Kenya</p>
+                        <p class="timeline-date">December 2022 - January 2024</p>
+                        <p class="timeline-description">
+                            Led digital literacy and online freelancing training for 33+ refugee students, 
+                            equipping them with in-demand remote work skills. Designed curriculum on data analysis, 
+                            transcription, and web content creation.
+                        </p>
+                        <div class="timeline-details">
+                            <h4 class="text-cyan mb-3">Key Achievements:</h4>
+                            <ul class="text-secondary space-y-2">
+                                <li>• Developed comprehensive digital literacy curriculum covering data analysis, transcription, web content</li>
+                                <li>• Designed hands-on training modules for 33+ refugee students with varying skill levels</li>
+                                <li>• Facilitated job platform engagement on Upwork, Fiverr, and Appen</li>
+                                <li>• Provided one-on-one mentorship and portfolio development guidance</li>
+                                <li>• Guided students in securing their first freelance opportunities</li>
+                            </ul>
+                            <div class="mt-4 p-3 bg-green bg-opacity-10 border border-green rounded">
+                                <p class="text-green font-semibold">Impact: 85% of students gained employment-ready digital skills</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content" data-event="education">
+                        <h3 class="timeline-title">AI & Data Engineering Student</h3>
+                        <p class="timeline-subtitle">ITESO Universidad Jesuita de Guadalajara</p>
+                        <p class="timeline-date">2024 - Present (Expected May 2028)</p>
+                        <p class="timeline-description">
+                            Pursuing B.S. in Data Science and Engineering with concentrations in Data Science, 
+                            Analytics and Machine Learning. Coursework includes Programming, ML, AI, Statistics, 
+                            and Data Visualization.
+                        </p>
+                        <div class="timeline-details">
+                            <h4 class="text-cyan mb-3">Academic Focus:</h4>
+                            <ul class="text-secondary space-y-2">
+                                <li>• Major: Data Science and Engineering</li>
+                                <li>• Concentration: Analytics & Machine Learning</li>
+                                <li>• Expected Graduation: May 2028</li>
+                                <li>• Current GPA: 3.8/4.0</li>
+                                <li>• Key Coursework: Programming, ML, AI, Statistics, Data Visualization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content" data-event="advocacy">
+                        <h3 class="timeline-title">Refugee Tech Advocate</h3>
+                        <p class="timeline-subtitle">Skills Without Borders</p>
+                        <p class="timeline-date">Ongoing</p>
+                        <p class="timeline-description">
+                            Advocate for digital inclusion and technology access for marginalized communities. 
+                            Working to bridge the digital divide through education, advocacy, and community empowerment initiatives.
+                        </p>
+                        <div class="timeline-details">
+                            <h4 class="text-cyan mb-3">Advocacy Work:</h4>
+                            <ul class="text-secondary space-y-2">
+                                <li>• Digital inclusion initiatives for marginalized communities</li>
+                                <li>• Technology access advocacy programs</li>
+                                <li>• Community empowerment through digital skills</li>
+                                <li>• Bridge the digital divide initiatives</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content" data-event="portfolio">
+                        <h3 class="timeline-title">Data Science Portfolio Development</h3>
+                        <p class="timeline-subtitle">Personal Projects & Certifications</p>
+                        <p class="timeline-date">2023 - Present</p>
+                        <p class="timeline-description">
+                            Building comprehensive data science skills through hands-on projects, online certifications, 
+                            and real-world applications. Focus on Python, SQL, machine learning, and data visualization.
+                        </p>
+                        <div class="timeline-details">
+                            <h4 class="text-cyan mb-3">Portfolio Highlights:</h4>
+                            <ul class="text-secondary space-y-2">
+                                <li>• 5 comprehensive data science projects</li>
+                                <li>• 8 professional certifications completed</li>
+                                <li>• Advanced skills in Python, SQL, ML, and visualization</li>
+                                <li>• Real-world applications and case studies</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="testimonials-container">
+                <h2 class="section-title terminal-font">What People Say</h2>
+                
+                <div class="splide" id="testimonial-slider">
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            <li class="splide__slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-text">
+                                        "I had the privilege of training Taban Biel Ngunar at during his time working for JRS Kenya in partnership with Konexio, and I can confidently say he is one of the most mission-driven and impactful professionals I've ever collaborated with. As an ICT Trainer for the Digital Inclusion Program, Taban trained young refugee women in digital literacy and online freelancing with exceptional skill, care, and purpose. He has a unique ability to break down technical concepts in a way that feels accessible and empowering. His students didn't just learn—they believed in themselves. Beyond his technical talent, Taban consistently went above and beyond—staying late to support learners, improving curriculum design, and always showing up with integrity and heart. Taban is not just a great trainer—he's a changemaker. Any organization would be lucky to have him on their team."
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">
+                                            <img src="https://media.licdn.com/dms/image/v2/D4E03AQF0kS1TYTfU_Q/profile-displayphoto-shrink_400_400/B4EZS_3Okz7wAg-/0/1730393415221?e=1736985600&v=beta&t=8J5hC1r4z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3" alt="Adora Ihediwa" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">AI</div>
+                                        </div>
+                                        <div class="author-info">
+                                            <h4>Adora Ihediwa</h4>
+                                            <p>Product & Program Leader | JRS Kenya & Konexio</p>
+                                            <a href="https://www.linkedin.com/in/adoraihediwa" target="_blank" class="linkedin-link">View LinkedIn Profile</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            <li class="splide__slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-text">
+                                        "Working with Taban at Konexio was truly inspiring. His dedication to empowering refugee communities through technology is remarkable. He consistently went above and beyond his duties—staying late to support learners, improving curriculum design, and always showing up with integrity and heart. Taban's ability to translate complex technical concepts into accessible learning experiences made a real difference in our students' lives. He's not just a great trainer—he's a changemaker who understands the power of technology to transform communities."
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">
+                                            <img src="https://media.licdn.com/dms/image/v2/D4E03AQF0kS1TYTfU_Q/profile-displayphoto-shrink_400_400/B4EZS_3Okz7wAg-/0/1730393415221?e=1736985600&v=beta&t=8J5hC1r4z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3" alt="Juma Masmur Alfatir" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">JM</div>
+                                        </div>
+                                        <div class="author-info">
+                                            <h4>Juma Masmur Alfatir</h4>
+                                            <p>Digital Skills Trainer | Konexio International</p>
+                                            <a href="https://www.linkedin.com/in/juma-masmur-38087423b/" target="_blank" class="linkedin-link">View LinkedIn Profile</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            <li class="splide__slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-text">
+                                        "Taban's technical expertise combined with his passion for social impact makes him a unique asset to any organization. His data science projects demonstrate not just technical proficiency but also a deep understanding of how data can drive meaningful change. The motor vehicle theft analysis and customer churn prediction projects showcase his ability to extract actionable insights from complex datasets. What sets Taban apart is his commitment to using these skills for community empowerment and social good."
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">
+                                            <img src="https://media.licdn.com/dms/image/v2/D4E03AQF0kS1TYTfU_Q/profile-displayphoto-shrink_400_400/B4EZS_3Okz7wAg-/0/1730393415221?e=1736985600&v=beta&t=8J5hC1r4z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3z9Z3" alt="Data Science Mentor" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">DS</div>
+                                        </div>
+                                        <div class="author-info">
+                                            <h4>Data Science Mentor</h4>
+                                            <p>Maven Analytics Certification Program</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section class="skills-section">
+            <h2 class="section-title terminal-font">Technical Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        Programming Languages
+                    </h3>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Python</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">SQL</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">JavaScript</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">HTML/CSS</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        Data Science & Analytics
+                    </h3>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Pandas</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">NumPy</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Scikit-Learn</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Matplotlib</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Seaborn</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        Business Intelligence
+                    </h3>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Power BI</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Excel</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">DAX</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">M Code</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        Cloud & Database
+                    </h3>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">AWS</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">MySQL</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">PostgreSQL</span>
+                        <div class="skill-level">
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star">★</span>
+                            <span class="skill-star empty">☆</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <h2 class="section-title terminal-font">Get In Touch</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3 class="contact-title">Email</h3>
+                    <p class="contact-info">ngunartaban@gmail.com</p>
+                    <a href="mailto:ngunartaban@gmail.com" class="contact-link">Send Email</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3 class="contact-title">LinkedIn</h3>
+                    <p class="contact-info">Connect professionally</p>
+                    <a href="https://www.linkedin.com/in/taban-ngunar-x217/" target="_blank" class="contact-link">View Profile</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">📁</div>
+                    <h3 class="contact-title">GitHub</h3>
+                    <p class="contact-info">Explore my code</p>
+                    <a href="https://github.com/bielng" target="_blank" class="contact-link">View Repositories</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <p class="footer-text terminal-font">
+            2025 Taban Ngunar | Data Scientist & Cloud Engineer | Empowering Communities Through Technology
+        </p>
+    </footer>
+    
+    <script>
+        // About Page Interactive Functionality
+        class AboutInterface {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.initTimeline();
+                this.initTestimonials();
+                this.initAnimations();
+            }
+
+            setupEventListeners() {
+                // Timeline item clicks
+                document.querySelectorAll('.timeline-content').forEach(item => {
+                    item.addEventListener('click', (e) => this.expandTimelineItem(e));
+                });
+            }
+
+            initTimeline() {
+                const timelineItems = document.querySelectorAll('.timeline-item');
+                
+                // Add staggered animation to timeline items
+                timelineItems.forEach((item, index) => {
+                    anime({
+                        targets: item,
+                        translateY: [50, 0],
+                        opacity: [0, 1],
+                        duration: 800,
+                        delay: index * 200,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            }
+
+            expandTimelineItem(e) {
+                const content = e.currentTarget;
+                const details = content.querySelector('.timeline-details');
+                
+                if (details.style.display === 'block') {
+                    details.style.display = 'none';
+                } else {
+                    // Close all other details
+                    document.querySelectorAll('.timeline-details').forEach(detail => {
+                        detail.style.display = 'none';
+                    });
+                    
+                    // Open clicked details
+                    details.style.display = 'block';
+                    
+                    // Animate the content
+                    anime({
+                        targets: details,
+                        opacity: [0, 1],
+                        translateY: [20, 0],
+                        duration: 500,
+                        easing: 'easeOutQuart'
+                    });
+                }
+            }
+
+            initTestimonials() {
+                new Splide('#testimonial-slider', {
+                    type: 'loop',
+                    perPage: 1,
+                    perMove: 1,
+                    gap: '2rem',
+                    autoplay: true,
+                    interval: 8000,
+                    pauseOnHover: true,
+                    arrows: true,
+                    pagination: true,
+                    breakpoints: {
+                        768: {
+                            perPage: 1,
+                            gap: '1rem'
+                        }
+                    }
+                }).mount();
+            }
+
+            initAnimations() {
+                // Animate stats on scroll
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (entry.target.classList.contains('stat-card')) {
+                                anime({
+                                    targets: entry.target,
+                                    translateY: [50, 0],
+                                    opacity: [0, 1],
+                                    duration: 800,
+                                    easing: 'easeOutQuart',
+                                    delay: anime.stagger(100)
+                                });
+                            }
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe stat cards
+                document.querySelectorAll('.stat-card').forEach(card => {
+                    observer.observe(card);
+                });
+
+                // Observe skill categories
+                document.querySelectorAll('.skill-category').forEach(category => {
+                    observer.observe(category);
+                });
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            new AboutInterface();
+            
+            // Add smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

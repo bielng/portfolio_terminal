@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects - Taban Ngunar Advanced Terminal Portfolio</title>
+
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/splitting@1.0.6/dist/splitting.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --neon-cyan: #00ffff;
+        --neon-pink: #ff00ff;
+        --neon-green: #39ff14;
+        --neon-orange: #ff8c00;
+        --dark-bg: #0a0a0a;
+        --darker-bg: #050505;
+        --glass-bg: rgba(10, 10, 10, 0.8);
+        --border-color: rgba(0, 255, 255, 0.3);
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --text-muted: #707070;
+        --accent-cyan: #00ffff;
+        --accent-pink: #ff00ff;
+        --accent-green: #39ff14;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--dark-bg);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .terminal-font {
+        font-family: "JetBrains Mono", "Courier New", monospace;
+      }
+
+      .display-font {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* Background Effects */
+      .cyber-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            rgba(0, 255, 255, 0.1) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -2;
+        animation: gridPulse 4s ease-in-out infinite;
+      }
+
+      @keyframes gridPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      /* Header */
+      .cyber-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 80px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-color);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        animation: logoGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes logoGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(255, 0, 255, 0.5);
+        }
+      }
+
+      .nav-cyber {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        padding: 0.75rem 1.5rem;
+        border: 1px solid var(--border-color);
+        background: transparent;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-link::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .nav-link:hover::before {
+        left: 100%;
+      }
+
+      .nav-link:hover {
+        color: var(--neon-cyan);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      }
+
+      .nav-link.active {
+        color: var(--neon-green);
+        border-color: var(--neon-green);
+        box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+      }
+
+      /* Main Content */
+      .main-content {
+        margin-top: 80px;
+        min-height: calc(100vh - 80px);
+      }
+
+      /* Hero Section */
+      .hero-section {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 255, 255, 0.1),
+          rgba(255, 0, 255, 0.1)
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--neon-cyan),
+          var(--neon-pink),
+          var(--neon-green)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: textGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes textGlow {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.2);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .hero-description {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Projects Grid */
+      .projects-section {
+        padding: 4rem 2rem;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .project-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(20px);
+        position: relative;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+      }
+
+      .project-image {
+        width: 100%;
+        height: 200px;
+        background: var(--darker-bg);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .project-card:hover .project-image img {
+        transform: scale(1.05);
+      }
+
+      .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 255, 255, 0.8),
+          rgba(255, 0, 255, 0.8)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+
+      .project-overlay-text {
+        color: var(--dark-bg);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .project-content {
+        padding: 2rem;
+      }
+
+      .project-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--neon-cyan);
+        margin-bottom: 0.5rem;
+      }
+
+      .project-subtitle {
+        color: var(--neon-pink);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .project-description {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .tech-tag {
+        background: rgba(0, 255, 255, 0.1);
+        border: 1px solid var(--neon-cyan);
+        color: var(--neon-cyan);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .project-link {
+        padding: 0.5rem 1rem;
+        background: rgba(57, 255, 20, 0.1);
+        border: 1px solid var(--neon-green);
+        color: var(--neon-green);
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .project-link:hover {
+        background: var(--neon-green);
+        color: var(--dark-bg);
+      }
+
+      /* Project Stats */
+      .project-stats {
+        padding: 4rem 2rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .stat-card {
+        background: var(--darker-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--neon-pink);
+        box-shadow: 0 12px 24px rgba(255, 0, 255, 0.2);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--neon-pink);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      /* Footer */
+      .cyber-footer {
+        background: var(--glass-bg);
+        border-top: 1px solid var(--border-color);
+        padding: 2rem;
+        text-align: center;
+        backdrop-filter: blur(20px);
+      }
+
+      .footer-text {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .cyber-header {
+          padding: 0 1rem;
+        }
+
+        .nav-cyber {
+          gap: 1rem;
+        }
+
+        .nav-link {
+          padding: 0.5rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Utility Classes */
+      .text-cyan {
+        color: var(--neon-cyan);
+      }
+      .text-pink {
+        color: var(--neon-pink);
+      }
+      .text-green {
+        color: var(--neon-green);
+      }
+      .text-orange {
+        color: var(--neon-orange);
+      }
+      .text-primary {
+        color: var(--text-primary);
+      }
+      .text-secondary {
+        color: var(--text-secondary);
+      }
+      .text-muted {
+        color: var(--text-muted);
+      }
+
+      .bg-glass {
+        background: var(--glass-bg);
+      }
+      .border-cyber {
+        border: 1px solid var(--border-color);
+      }
+
+      /* Animation Classes */
+      .fade-in {
+        animation: fadeIn 0.5s ease;
+      }
+      .slide-up {
+        animation: slideUp 0.5s ease;
+      }
+      .glow {
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Effects -->
+    <div class="cyber-grid"></div>
+
+    <!-- Header -->
+    <header class="cyber-header">
+      <div class="logo-section">
+        <div class="logo">+</div>
+        <div class="terminal-font text-xl font-bold">
+          <span class="text-cyan">taban</span><span class="text-pink">@</span
+          ><span class="text-green">cyber</span>
+        </div>
+      </div>
+
+      <nav class="nav-cyber">
+        <a href="index.html" class="nav-link">~/home</a>
+        <a href="#projects" class="nav-link active">~/projects</a>
+        <a href="about.html" class="nav-link">~/about</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <h1 class="hero-title terminal-font">Data Science Projects</h1>
+        <p class="hero-subtitle">Real-world applications and case studies</p>
+        <p class="hero-description">
+          Explore my portfolio of data science projects showcasing analytical
+          skills, machine learning expertise, and business impact through
+          data-driven insights.
+        </p>
+      </section>
+
+      <!-- Project Stats -->
+      <section class="project-stats">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Completed Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Technologies Used</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1000+</div>
+            <div class="stat-label">Lines of Code</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Industries Covered</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Grid -->
+      <section class="projects-section">
+        <div class="projects-grid">
+          <!-- Motor Vehicle Thefts Analysis -->
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="project-vehicle-theft.png"
+                alt="Motor Vehicle Thefts Analysis"
+              />
+              <div class="project-overlay">
+                <div class="project-overlay-text">View Project</div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Motor Vehicle Thefts Analysis</h3>
+              <p class="project-subtitle">
+                New Zealand Crime Data • SQL Database Analysis
+              </p>
+              <p class="project-description">
+                Comprehensive analysis of motor vehicle theft patterns in New
+                Zealand using SQL databases. Identified key trends, recovery
+                rates, and geographic distribution of incidents to inform law
+                enforcement strategies and public safety initiatives.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Data Visualization</span>
+                <span class="tech-tag">Statistical Analysis</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">View Code</a>
+                <a href="#" class="project-link">Live Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linear Regression Model -->
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="project-regression.png"
+                alt="Linear Regression Analysis"
+              />
+              <div class="project-overlay">
+                <div class="project-overlay-text">View Project</div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Linear Regression Model Validation</h3>
+              <p class="project-subtitle">
+                Computer Pricing Analysis • Statistical Modeling
+              </p>
+              <p class="project-description">
+                End-to-end linear regression analysis for computer pricing with
+                comprehensive model assumption checking. Demonstrated advanced
+                statistical techniques including residual analysis,
+                multicollinearity detection, and model optimization.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Scikit-Learn</span>
+                <span class="tech-tag">Statistical Testing</span>
+                <span class="tech-tag">Model Validation</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">View Code</a>
+                <a href="#" class="project-link">Live Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maven Music Customer Churn -->
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="project-music-churn.png"
+                alt="Customer Churn Analysis"
+              />
+              <div class="project-overlay">
+                <div class="project-overlay-text">View Project</div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Maven Music Customer Churn Analysis</h3>
+              <p class="project-subtitle">
+                Music Streaming Platform • Predictive Analytics
+              </p>
+              <p class="project-description">
+                Predictive analysis of customer churn for a music streaming
+                platform. Revealed critical insights about user engagement
+                patterns, with findings showing that discounts and Pop music
+                drive churn while community engagement reduces it significantly.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Machine Learning</span>
+                <span class="tech-tag">Customer Analytics</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">View Code</a>
+                <a href="#" class="project-link">Live Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Movie Ratings Data Cleaning -->
+          <div class="project-card">
+            <div class="project-image">
+              <div
+                style="
+                  width: 100%;
+                  height: 100%;
+                  background: linear-gradient(
+                    135deg,
+                    var(--neon-cyan),
+                    var(--neon-pink)
+                  );
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: var(--dark-bg);
+                  font-size: 2rem;
+                  font-weight: bold;
+                "
+              >
+                MovieDB
+              </div>
+              <div class="project-overlay">
+                <div class="project-overlay-text">View Project</div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Movie Ratings Data Cleaning & EDA</h3>
+              <p class="project-subtitle">
+                Entertainment Industry • Data Preprocessing
+              </p>
+              <p class="project-description">
+                Comprehensive data cleaning and exploratory data analysis of
+                movie ratings dataset. Applied advanced preprocessing
+                techniques, handled missing values, and performed statistical
+                analysis to uncover patterns in movie ratings and user
+                preferences.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Data Cleaning</span>
+                <span class="tech-tag">EDA</span>
+                <span class="tech-tag">Visualization</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">View Code</a>
+                <a href="#" class="project-link">Live Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Cleaning & Transformation -->
+          <div class="project-card">
+            <div class="project-image">
+              <div
+                style="
+                  width: 100%;
+                  height: 100%;
+                  background: linear-gradient(
+                    135deg,
+                    var(--neon-green),
+                    var(--neon-orange)
+                  );
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: var(--dark-bg);
+                  font-size: 2rem;
+                  font-weight: bold;
+                "
+              >
+                ETL
+              </div>
+              <div class="project-overlay">
+                <div class="project-overlay-text">View Project</div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">
+                Data Cleaning & Transformation Pipeline
+              </h3>
+              <p class="project-subtitle">
+                End-to-End Data Processing • Workflow Automation
+              </p>
+              <p class="project-description">
+                Complete data processing pipeline demonstrating end-to-end data
+                preparation workflow. Showcased advanced techniques in data
+                transformation, feature engineering, and quality assurance for
+                machine learning readiness.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">NumPy</span>
+                <span class="tech-tag">Data Processing</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">View Code</a>
+                <a href="#" class="project-link">Live Demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+      <p class="footer-text terminal-font">
+        2025 Taban Ngunar | Data Scientist & Cloud Engineer | Empowering
+        Communities Through Technology
+      </p>
+    </footer>
+
+    <script>
+      // Projects Page Interactive Functionality
+      class ProjectsInterface {
+        constructor() {
+          this.init();
+        }
+
+        init() {
+          this.setupEventListeners();
+          this.initAnimations();
+          this.initProjectCards();
+        }
+
+        setupEventListeners() {
+          // Project card hover effects
+          document.querySelectorAll(".project-card").forEach((card) => {
+            card.addEventListener("mouseenter", (e) =>
+              this.animateCardHover(e)
+            );
+            card.addEventListener("mouseleave", (e) => this.resetCardHover(e));
+          });
+
+          // Project link clicks
+          document.querySelectorAll(".project-link").forEach((link) => {
+            link.addEventListener("click", (e) =>
+              this.handleProjectLinkClick(e)
+            );
+          });
+        }
+
+        initAnimations() {
+          // Animate project cards on scroll
+          const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                if (entry.target.classList.contains("project-card")) {
+                  anime({
+                    targets: entry.target,
+                    translateY: [50, 0],
+                    opacity: [0, 1],
+                    duration: 800,
+                    easing: "easeOutQuart",
+                    delay: anime.stagger(200),
+                  });
+                } else if (entry.target.classList.contains("stat-card")) {
+                  anime({
+                    targets: entry.target,
+                    translateY: [30, 0],
+                    opacity: [0, 1],
+                    duration: 600,
+                    easing: "easeOutQuart",
+                    delay: anime.stagger(100),
+                  });
+                }
+              }
+            });
+          }, observerOptions);
+
+          // Observe project cards
+          document.querySelectorAll(".project-card").forEach((card) => {
+            observer.observe(card);
+          });
+
+          // Observe stat cards
+          document.querySelectorAll(".stat-card").forEach((card) => {
+            observer.observe(card);
+          });
+        }
+
+        initProjectCards() {
+          // Add staggered animation to project cards
+          const projectCards = document.querySelectorAll(".project-card");
+
+          projectCards.forEach((card, index) => {
+            // Initial state
+            card.style.opacity = "0";
+            card.style.transform = "translateY(50px)";
+
+            // Animate in
+            setTimeout(() => {
+              anime({
+                targets: card,
+                translateY: [50, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: "easeOutQuart",
+              });
+            }, index * 200);
+          });
+        }
+
+        animateCardHover(e) {
+          const card = e.currentTarget;
+
+          anime({
+            targets: card,
+            scale: [1, 1.02],
+            duration: 300,
+            easing: "easeOutQuart",
+          });
+
+          // Animate tech tags
+          const techTags = card.querySelectorAll(".tech-tag");
+          anime({
+            targets: techTags,
+            scale: [1, 1.1],
+            duration: 200,
+            easing: "easeOutQuart",
+            delay: anime.stagger(50),
+          });
+        }
+
+        resetCardHover(e) {
+          const card = e.currentTarget;
+
+          anime({
+            targets: card,
+            scale: [1.02, 1],
+            duration: 300,
+            easing: "easeOutQuart",
+          });
+
+          // Reset tech tags
+          const techTags = card.querySelectorAll(".tech-tag");
+          anime({
+            targets: techTags,
+            scale: [1.1, 1],
+            duration: 200,
+            easing: "easeOutQuart",
+          });
+        }
+
+        handleProjectLinkClick(e) {
+          e.preventDefault();
+          const link = e.currentTarget;
+
+          // Animate click
+          anime({
+            targets: link,
+            scale: [1, 0.95, 1],
+            duration: 200,
+            easing: "easeOutQuart",
+          });
+
+          // Show coming soon message for demo
+          setTimeout(() => {
+            alert(
+              "Project demo coming soon! This would normally link to the live project or code repository."
+            );
+          }, 200);
+        }
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        new ProjectsInterface();
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
